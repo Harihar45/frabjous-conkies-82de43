@@ -1,0 +1,437 @@
+{
+  "clinicName": "DentCare Pro Clinic",
+  "doctorName": "Dr. Siddharth Rao, MDS",
+  "currency": "INR",
+  "weeklyTargetAppointments": 15,
+  "patients": [
+    {
+      "id": "pat_01599309",
+      "name": "Harihar shimpi",
+      "phone": "+919307677652",
+      "address": "02,gurudatta coloyn near zp colony jalagaon",
+      "cause": "Orthodontic Braces",
+      "totalAppointments": 3,
+      "completedAppointments": 3,
+      "nextAppointment": "",
+      "totalBill": 5000,
+      "amountPaid": 1000,
+      "notes": "",
+      "createdAt": "2026-12-05T09:33:23.226Z",
+      "appointmentsLog": [
+        {
+          "id": "apt_dc03e282",
+          "date": "2026-12-05T10:03:21.886Z",
+          "note": "Sitting #3 completed",
+          "status": "completed"
+        },
+        {
+          "id": "apt_a76bc80d",
+          "date": "2026-12-05T10:03:21.614Z",
+          "note": "Sitting #2 completed",
+          "status": "completed"
+        },
+        {
+          "id": "apt_c77fe3ef",
+          "date": "2026-12-05T10:03:21.463Z",
+          "note": "Sitting #1 completed",
+          "status": "completed"
+        }
+      ],
+      "paymentsLog": [
+        {
+          "id": "pay_e91fbbdc",
+          "date": "2026-12-05T09:33:23.226Z",
+          "amount": 1000,
+          "method": "UPI",
+          "note": "Initial payment on registration"
+        }
+      ]
+    },
+    {
+      "id": "pat_75187435",
+      "name": "Harihar shimpi",
+      "phone": "+919307677652",
+      "address": "02,gurudatta coloyn near zp colony jalagaon",
+      "cause": "Routine Checkup",
+      "totalAppointments": 3,
+      "completedAppointments": 3,
+      "nextAppointment": "",
+      "totalBill": 5000,
+      "amountPaid": 1000,
+      "notes": "",
+      "createdAt": "2026-12-05T09:33:03.250Z",
+      "appointmentsLog": [
+        {
+          "id": "apt_a5e498d2",
+          "date": "2026-12-05T10:03:22.046Z",
+          "note": "Sitting #3 completed",
+          "status": "completed"
+        },
+        {
+          "id": "apt_0658e10b",
+          "date": "2026-12-05T09:41:38.365Z",
+          "note": "Sitting #2 completed",
+          "status": "completed"
+        },
+        {
+          "id": "apt_b1c9319b",
+          "date": "2026-12-05T09:41:24.965Z",
+          "note": "Sitting #1 completed",
+          "status": "completed"
+        }
+      ],
+      "paymentsLog": [
+        {
+          "id": "pay_162a4740",
+          "date": "2026-12-05T09:33:03.250Z",
+          "amount": 1000,
+          "method": "UPI",
+          "note": "Initial payment on registration"
+        }
+      ]
+    },
+    {
+      "id": "pat_1b3b5656",
+      "name": "Harihar shimpi",
+      "phone": "+919307677652",
+      "address": "02,gurudatta coloyn near zp colony jalagaon",
+      "cause": "Routine Checkup",
+      "totalAppointments": 2,
+      "completedAppointments": 2,
+      "nextAppointment": "2026-12-06T14:40",
+      "totalBill": 2500,
+      "amountPaid": 2500,
+      "notes": "name harihar shimpi routin checkup\n[+500] Additional procedure charge",
+      "createdAt": "2026-12-05T09:11:16.360Z",
+      "appointmentsLog": [
+        {
+          "id": "apt_8313e44c",
+          "date": "2026-12-05T09:11:53.051Z",
+          "note": "Sitting #2 completed",
+          "status": "completed"
+        },
+        {
+          "id": "apt_836d0324",
+          "date": "2026-12-05T09:11:16.360Z",
+          "note": "Initial visit — Routine Checkup",
+          "status": "completed"
+        }
+      ],
+      "paymentsLog": [
+        {
+          "id": "pay_aa4906fc",
+          "date": "2026-12-05T09:12:41.285Z",
+          "amount": 500,
+          "method": "Cash",
+          "note": "done"
+        },
+        {
+          "id": "pay_20a8969e",
+          "date": "2026-12-05T09:12:11.315Z",
+          "amount": 1500,
+          "method": "UPI",
+          "note": "Payment received"
+        },
+        {
+          "id": "pay_4623e7b8",
+          "date": "2026-12-05T09:11:16.360Z",
+          "amount": 500,
+          "method": "UPI",
+          "note": "Initial payment on registration"
+        }
+      ]
+    },
+    {
+      "id": "pat_805b7ccc",
+      "name": "Aarav Sharma",
+      "phone": "+91 98765 43210",
+      "address": "42 MG Road, Indiranagar, Bengaluru",
+      "cause": "Root Canal Treatment",
+      "totalAppointments": 4,
+      "completedAppointments": 4,
+      "nextAppointment": "",
+      "totalBill": 12000,
+      "amountPaid": 7500,
+      "notes": "Lower right molar (#46). Canal obturation & crown prep scheduled.",
+      "createdAt": "2026-11-30T04:00:00.000Z",
+      "appointmentsLog": [
+        {
+          "id": "apt_580d8f13",
+          "date": "2026-12-05T10:03:19.590Z",
+          "note": "Sitting #4 completed",
+          "status": "completed"
+        },
+        {
+          "id": "apt_907e8c1c",
+          "date": "2026-12-05T10:03:18.319Z",
+          "note": "Sitting #3 completed",
+          "status": "completed"
+        },
+        {
+          "id": "apt_e6eceb29",
+          "date": "2026-11-30T04:30:00.000Z",
+          "note": "Digital X-ray & initial access opening",
+          "status": "completed"
+        },
+        {
+          "id": "apt_8b78224c",
+          "date": "2026-12-04T06:00:00.000Z",
+          "note": "Biomechanical preparation & medication dressing",
+          "status": "completed"
+        }
+      ],
+      "paymentsLog": [
+        {
+          "id": "pay_dde42df0",
+          "date": "2026-11-30T05:15:00.000Z",
+          "amount": 5000,
+          "method": "UPI",
+          "note": "Initial RCT advance"
+        },
+        {
+          "id": "pay_d30a1225",
+          "date": "2026-12-04T06:45:00.000Z",
+          "amount": 2500,
+          "method": "Card",
+          "note": "Sitting #2 installment"
+        }
+      ]
+    },
+    {
+      "id": "pat_ae33cddd",
+      "name": "Priya Nair",
+      "phone": "+91 98450 11223",
+      "address": "18 Residency Cross, Richmond Town, Bengaluru",
+      "cause": "Orthodontic Braces",
+      "totalAppointments": 8,
+      "completedAppointments": 8,
+      "nextAppointment": "",
+      "totalBill": 35000,
+      "amountPaid": 25000,
+      "notes": "Monthly wire tightening and elastic band checkup.",
+      "createdAt": "2026-11-03T08:30:00.000Z",
+      "appointmentsLog": [
+        {
+          "id": "apt_d98be184",
+          "date": "2026-12-05T10:03:21.294Z",
+          "note": "Sitting #8 completed",
+          "status": "completed"
+        },
+        {
+          "id": "apt_b122e83a",
+          "date": "2026-12-05T10:03:21.096Z",
+          "note": "Sitting #7 completed",
+          "status": "completed"
+        },
+        {
+          "id": "apt_4bf8f7dc",
+          "date": "2026-12-05T10:03:20.640Z",
+          "note": "Sitting #6 completed",
+          "status": "completed"
+        },
+        {
+          "id": "apt_471cec7b",
+          "date": "2026-12-03T10:30:00.000Z",
+          "note": "Month 5 archwire adjustment & bracket check",
+          "status": "completed"
+        }
+      ],
+      "paymentsLog": [
+        {
+          "id": "pay_285bddda",
+          "date": "2026-11-05T09:30:00.000Z",
+          "amount": 15000,
+          "method": "Card",
+          "note": "Braces bonding deposit"
+        },
+        {
+          "id": "pay_100e9367",
+          "date": "2026-12-03T11:00:00.000Z",
+          "amount": 10000,
+          "method": "UPI",
+          "note": "Installment #2"
+        }
+      ]
+    },
+    {
+      "id": "pat_c6611c17",
+      "name": "Rohan Mehta",
+      "phone": "+91 99001 77889",
+      "address": "705 Palm Grove Apts, Koramangala 4th Block",
+      "cause": "Dental Implant",
+      "totalAppointments": 5,
+      "completedAppointments": 5,
+      "nextAppointment": "",
+      "totalBill": 28000,
+      "amountPaid": 10000,
+      "notes": "CBCT scan reviewed. Fixture placement today.",
+      "createdAt": "2026-12-02T05:30:00.000Z",
+      "appointmentsLog": [
+        {
+          "id": "apt_c12a6476",
+          "date": "2026-12-05T10:03:24.246Z",
+          "note": "Sitting #5 completed",
+          "status": "completed"
+        },
+        {
+          "id": "apt_d1950d81",
+          "date": "2026-12-05T10:03:24.071Z",
+          "note": "Sitting #4 completed",
+          "status": "completed"
+        },
+        {
+          "id": "apt_237e0f89",
+          "date": "2026-12-05T10:03:23.886Z",
+          "note": "Sitting #3 completed",
+          "status": "completed"
+        },
+        {
+          "id": "apt_d9758855",
+          "date": "2026-12-05T10:03:17.010Z",
+          "note": "Sitting #2 completed",
+          "status": "completed"
+        },
+        {
+          "id": "apt_d13b7952",
+          "date": "2026-12-02T05:45:00.000Z",
+          "note": "CBCT 3D scan & surgical guide planning",
+          "status": "completed"
+        }
+      ],
+      "paymentsLog": [
+        {
+          "id": "pay_af6fee8b",
+          "date": "2026-12-02T06:15:00.000Z",
+          "amount": 10000,
+          "method": "Bank Transfer",
+          "note": "Implant booking advance"
+        }
+      ]
+    },
+    {
+      "id": "pat_33aa5059",
+      "name": "Sneha Kulkarni",
+      "phone": "+91 97312 55441",
+      "address": "12 1st Main, Jayanagar 3rd Block, Bengaluru",
+      "cause": "Scaling & Polishing",
+      "totalAppointments": 1,
+      "completedAppointments": 1,
+      "nextAppointment": "",
+      "totalBill": 1800,
+      "amountPaid": 1800,
+      "notes": "Full mouth ultrasonic scaling & fluoride polish completed.",
+      "createdAt": "2026-12-04T04:30:00.000Z",
+      "appointmentsLog": [
+        {
+          "id": "apt_36360abc",
+          "date": "2026-12-04T04:45:00.000Z",
+          "note": "Ultrasonic scaling & stain removal",
+          "status": "completed"
+        }
+      ],
+      "paymentsLog": [
+        {
+          "id": "pay_4330866d",
+          "date": "2026-12-04T05:20:00.000Z",
+          "amount": 1800,
+          "method": "UPI",
+          "note": "Full settlement"
+        }
+      ]
+    },
+    {
+      "id": "pat_53922545",
+      "name": "Vikram Verma",
+      "phone": "+91 98111 22334",
+      "address": "89 Whitefield Main Rd, Prestige Shantiniketan",
+      "cause": "Wisdom Tooth Extraction",
+      "totalAppointments": 2,
+      "completedAppointments": 2,
+      "nextAppointment": "2026-12-08T12:00",
+      "totalBill": 5500,
+      "amountPaid": 5500,
+      "notes": "Impacted #38 extracted. Suture removal scheduled.",
+      "createdAt": "2026-12-03T09:30:00.000Z",
+      "appointmentsLog": [
+        {
+          "id": "apt_9cd54421",
+          "date": "2026-12-05T09:40:53.212Z",
+          "note": "Sitting #2 completed",
+          "status": "completed"
+        },
+        {
+          "id": "apt_eaf407c6",
+          "date": "2026-12-03T10:00:00.000Z",
+          "note": "Surgical extraction under local anesthesia",
+          "status": "completed"
+        }
+      ],
+      "paymentsLog": [
+        {
+          "id": "pay_d43084de",
+          "date": "2026-12-05T09:40:56.341Z",
+          "amount": 2500,
+          "method": "UPI",
+          "note": "Payment received"
+        },
+        {
+          "id": "pay_0e36bda8",
+          "date": "2026-12-03T10:45:00.000Z",
+          "amount": 3000,
+          "method": "Cash",
+          "note": "Surgery partial payment"
+        }
+      ]
+    },
+    {
+      "id": "pat_96009aba",
+      "name": "Ananya Deshmukh",
+      "phone": "+91 96633 88990",
+      "address": "24 Lavelle Road, Shanthala Nagar, Bengaluru",
+      "cause": "Crown & Bridge",
+      "totalAppointments": 3,
+      "completedAppointments": 3,
+      "nextAppointment": "",
+      "totalBill": 14000,
+      "amountPaid": 14000,
+      "notes": "Zirconia crown received from lab; final cementation pending.",
+      "createdAt": "2026-12-01T07:30:00.000Z",
+      "appointmentsLog": [
+        {
+          "id": "apt_6c5c1f32",
+          "date": "2026-12-05T10:03:20.177Z",
+          "note": "Sitting #3 completed",
+          "status": "completed"
+        },
+        {
+          "id": "apt_6385f972",
+          "date": "2026-12-01T07:45:00.000Z",
+          "note": "Tooth preparation & digital impression",
+          "status": "completed"
+        },
+        {
+          "id": "apt_4ae49fa8",
+          "date": "2026-12-05T05:30:00.000Z",
+          "note": "Trial fitting & shade verification",
+          "status": "completed"
+        }
+      ],
+      "paymentsLog": [
+        {
+          "id": "pay_1a2b9525",
+          "date": "2026-12-01T08:30:00.000Z",
+          "amount": 7000,
+          "method": "Card",
+          "note": "Lab order advance"
+        },
+        {
+          "id": "pay_9c2ab53a",
+          "date": "2026-12-05T06:00:00.000Z",
+          "amount": 7000,
+          "method": "UPI",
+          "note": "Final crown balance cleared"
+        }
+      ]
+    }
+  ]
+}

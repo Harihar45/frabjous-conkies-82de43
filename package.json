@@ -1,0 +1,12 @@
+{
+  "name": "dental-clinic-manager",
+  "version": "1.0.0",
+  "description": "Dental Clinic Patient, Appointment & Billing Automation App",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/api.test.js"
+  },
+  "keywords": ["dental", "clinic", "patients", "appointments", "billing"],
+  "license": "MIT"
+}

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DentCare Pro — Dental Clinic Automation</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 3C4.5 3 3 5 3 7.5c0 3 1.5 5 2 8.5.4 2.8 1.2 5 2.5 5 1 0 1.4-1.8 2-3.5.5-1.5 1.2-2.5 2.5-2.5s2 1 2.5 2.5c.6 1.7 1 3.5 2 3.5 1.3 0 2.1-2.2 2.5-5 .5-3.5 2-5.5 2-8.5C21 5 19.5 3 17 3c-1.8 0-3 .9-5 .9S8.8 3 7 3z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name" id="clinicNameLabel">DentCare Pro</div>
+          <div class="brand-sub" id="doctorNameLabel">Dr. Siddharth Rao, MDS</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Primary navigation">
+        <button class="nav-item active" data-page="dashboard" id="navDashboard">
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="patients" id="navPatients">
+          <span class="nav-label">All Patient Records</span>
+          <span class="nav-count" id="navPatientCount">0</span>
+        </button>
+        <button class="nav-item" data-page="booking" id="navBooking">
+          <span class="nav-label">Booking</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="btn btn-outline btn-full" href="/api/export/csv" download="dental-patients-report.csv">
+          Export CSV Report
+        </a>
+        <div class="storage-note">Auto-saved locally in clinic.json</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-content">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" id="pageTitle">Dashboard</h1>
+          <p class="page-subtitle" id="pageSubtitle">Doctor progress, weekly patient volume &amp; pending collections</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="refreshBtn" type="button">Refresh Data</button>
+          <button class="btn btn-primary" id="topAddPatientBtn" type="button">+ Add Patient</button>
+        </div>
+      </header>
+
+      <!-- PAGE 1: OVERALL DASHBOARD -->
+      <section class="page-view active" id="page-dashboard" aria-labelledby="pageTitle">
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-accent-teal">
+            <div class="kpi-label">Patients This Week</div>
+            <div class="kpi-value" id="kpiPatientsWeek">0</div>
+            <div class="kpi-meta" id="kpiVisitsWeek">0 visits completed this week</div>
+          </div>
+
+          <div class="kpi-card kpi-accent-blue">
+            <div class="kpi-label">Doctor Progress</div>
+            <div class="kpi-value" id="kpiDoctorProgress">0%</div>
+            <div class="kpi-meta" id="kpiAppointmentsSummary">0 / 0 appointments completed</div>
+          </div>
+
+          <div class="kpi-card kpi-accent-amber">
+            <div class="kpi-label">Appointments Left</div>
+            <div class="kpi-value" id="kpiAppointmentsLeft">0</div>
+            <div class="kpi-meta" id="kpiActivePatients">0 active patients in treatment</div>
+          </div>
+
+          <div class="kpi-card kpi-accent-rose">
+            <div class="kpi-label">Total Amount Pending</div>
+            <div class="kpi-value" id="kpiAmountPending">₹0</div>
+            <div class="kpi-meta" id="kpiAmountPaidMeta">₹0 collected (0%)</div>
+          </div>
+        </div>
+
+        <!-- Progress & Weekly Chart Row -->
+        <div class="dashboard-grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Weekly Patient &amp; Visit Activity</h2>
+                <p class="muted" id="weekRangeText">Monday – Sunday overview</p>
+              </div>
+              <span class="pill pill-blue" id="weeklyTargetBadge">Target: 15 visits</span>
+            </div>
+            <div class="weekly-chart" id="weeklyChart"></div>
+            <div class="chart-legend">
+              <span><i class="dot dot-teal"></i> Completed Visits</span>
+              <span><i class="dot dot-blue"></i> Scheduled Upcoming</span>
+              <span><i class="dot dot-amber"></i> New Patients</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Doctor Progress Metrics</h2>
+                <p class="muted">Clinical completion &amp; billing automation summary</p>
+              </div>
+            </div>
+            <div class="progress-stack" id="doctorProgressBars"></div>
+          </div>
+        </div>
+
+        <!-- Queues & Cause Breakdown -->
+        <div class="dashboard-grid-3">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Upcoming Appointments</h2>
+                <p class="muted">Click any patient for details or 1-click complete</p>
+              </div>
+            </div>
+            <div class="list-stack" id="upcomingList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Pending Bills Queue</h2>
+                <p class="muted">Patients with outstanding balance</p>
+              </div>
+            </div>
+            <div class="list-stack" id="pendingBillsList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Cases by Visiting Cause</h2>
+                <p class="muted">Treatment mix &amp; revenue breakdown</p>
+              </div>
+            </div>
+            <div class="list-stack" id="causeBreakdownList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: ALL PATIENT RECORDS -->
+      <section class="page-view" id="page-patients">
+        <div class="card">
+          <div class="toolbar">
+            <div class="search-box">
+              <input
+                type="search"
+                id="patientSearchInput"
+                placeholder="Search by patient name, phone, address, or visiting cause..."
+                autocomplete="off"
+              />
+            </div>
+            <div class="filter-pills" role="group" aria-label="Filter patients">
+              <button class="filter-pill active" data-filter="all" type="button">All Patients</button>
+              <button class="filter-pill" data-filter="active" type="button">Appointments Left</button>
+              <button class="filter-pill" data-filter="pending_payment" type="button">Amount Pending</button>
+              <button class="filter-pill" data-filter="completed" type="button">Completed</button>
+            </div>
+          </div>
+
+          <div class="table-hint">Tip: Click any patient row below to view <strong>Patient Details, Appointments &amp; Billing</strong>.</div>
+
+          <div class="table-wrap">
+            <table class="patient-table">
+              <thead>
+                <tr>
+                  <th>Patient &amp; Contact</th>
+                  <th>Visiting Cause</th>
+                  <th>Appointments</th>
+                  <th>Left</th>
+                  <th>Amount Paid</th>
+                  <th>Amount Pending</th>
+                  <th>Next Visit</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="patientsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: ADD NEW PATIENT -->
+      <section class="page-view" id="page-add-patient">
+        <div class="add-layout">
+          <form class="card form-card" id="addPatientForm">
+            <div class="card-header">
+              <div>
+                <h2>Register New Patient</h2>
+                <p class="muted">Enter patient details, visiting cause, planned appointments &amp; billing</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="newName">Patient Full Name *</label>
+                <input type="text" id="newName" required placeholder="e.g., Meera Krishnan" />
+              </div>
+
+              <div class="form-field">
+                <label for="newPhone">Phone Number *</label>
+                <input type="tel" id="newPhone" required placeholder="e.g., +91 98765 43210" />
+              </div>
+
+              <div class="form-field form-field-full">
+                <label for="newAddress">Residential Address *</label>
+                <input type="text" id="newAddress" required placeholder="House/Flat No, Street, Area, City" />
+              </div>
+
+              <div class="form-field form-field-full">
+                <label for="newCause">Visiting Cause / Dental Procedure *</label>
+                <input type="text" id="newCause" required placeholder="Select below or type custom dental cause" />
+                <div class="cause-chips" id="causeChips">
+                  <button type="button" class="chip" data-cause="Root Canal Treatment">Root Canal Treatment</button>
+                  <button type="button" class="chip" data-cause="Dental Implant">Dental Implant</button>
+                  <button type="button" class="chip" data-cause="Orthodontic Braces">Orthodontic Braces</button>
+                  <button type="button" class="chip" data-cause="Scaling & Polishing">Scaling &amp; Polishing</button>
+                  <button type="button" class="chip" data-cause="Crown & Bridge">Crown &amp; Bridge</button>
+                  <button type="button" class="chip" data-cause="Wisdom Tooth Extraction">Wisdom Tooth Extraction</button>
+                  <button type="button" class="chip" data-cause="Cavity Filling">Cavity Filling</button>
+                  <button type="button" class="chip" data-cause="Routine Checkup">Routine Checkup</button>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="newTotalAppointments">Total Appointments Planned *</label>
+                <input type="number" id="newTotalAppointments" min="1" max="50" value="3" required />
+              </div>
+
+              <div class="form-field">
+                <label for="newCompletedAppointments">Appointments Already Done</label>
+                <input type="number" id="newCompletedAppointments" min="0" max="50" value="0" />
+              </div>
+
+              <div class="form-field">
+                <label for="newNextAppointment">Next Appointment Date &amp; Time</label>
+                <input type="datetime-local" id="newNextAppointment" />
+              </div>
+
+              <div class="form-field">
+                <label for="newPaymentMethod">Payment Method</label>
+                <select id="newPaymentMethod">
+                  <option value="UPI">UPI</option>
+                  <option value="Cash">Cash</option>
+                  <option value="Card">Card</option>
+                  <option value="Bank Transfer">Bank Transfer</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="newTotalBill">Total Estimated Bill (₹)</label>
+                <input type="number" id="newTotalBill" min="0" step="50" value="5000" />
+              </div>
+
+              <div class="form-field">
+                <label for="newAmountPaid">Amount Paid Today (₹)</label>
+                <input type="number" id="newAmountPaid" min="0" step="50" value="1000" />
+              </div>
+
+              <div class="form-field form-field-full">
+                <label for="newNotes">Doctor Clinical Notes</label>
+                <textarea id="newNotes" rows="3" placeholder="Tooth number, X-ray observations, allergies, or treatment instructions..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="resetAddFormBtn">Clear Form</button>
+              <button type="submit" class="btn btn-primary" id="savePatientBtn">Save Patient Record</button>
+            </div>
+          </form>
+
+          <!-- Live Calculation Preview -->
+          <aside class="card preview-card">
+            <div class="card-header">
+              <div>
+                <h3>Live Automation Summary</h3>
+                <p class="muted">Auto-calculated before saving</p>
+              </div>
+            </div>
+            <div class="preview-metrics">
+              <div class="preview-stat">
+                <span>Appointments Left</span>
+                <strong id="previewAppointmentsLeft">3</strong>
+              </div>
+              <div class="preview-stat">
+                <span>Total Bill</span>
+                <strong id="previewTotalBill">₹5,000</strong>
+              </div>
+              <div class="preview-stat">
+                <span>Amount Paid</span>
+                <strong class="text-green" id="previewAmountPaid">₹1,000</strong>
+              </div>
+              <div class="preview-stat preview-highlight">
+                <span>Amount Pending</span>
+                <strong class="text-rose" id="previewAmountPending">₹4,000</strong>
+              </div>
+            </div>
+            <div class="preview-note">
+              Saving adds the patient to <strong>All Patient Records</strong>, updates the <strong>Dashboard</strong>, and logs initial visits &amp; payments automatically.
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- BOOKING PAGE (WHATSAPP AUTOMATION ON HOLD) -->
+      <section class="page-view" id="page-booking">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Appointment Booking</h2>
+              <p class="muted">Manage scheduled clinic visits. Automated WhatsApp booking is currently on hold.</p>
+            </div>
+            <span class="pill pill-amber">WhatsApp Automation: On Hold</span>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="bookingAddPatientBtn">+ Book / Add Patient</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="bookingGoPatientsBtn">Open All Patient Records</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Scheduled Clinic Visits</h2>
+              <p class="muted">Upcoming patient appointments from your clinic records</p>
+            </div>
+          </div>
+          <div class="booking-cards-list" id="bookingsQueueList"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- PAGE 3: PATIENT DETAIL POP-UP PAGE (MODAL OVERLAY) -->
+  <div class="modal-backdrop" id="patientModalBackdrop" hidden>
+    <div class="modal-page" role="dialog" aria-modal="true" aria-labelledby="modalPatientName">
+      <div class="modal-header">
+        <div>
+          <span class="pill pill-teal">Patient Profile &amp; Billing</span>
+          <h2 id="modalPatientName">Patient Name</h2>
+          <p class="muted" id="modalPatientCause">Visiting Cause</p>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="toggleEditPatientBtn">Edit Details</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="deletePatientBtn">Delete</button>
+          <button type="button" class="btn btn-outline btn-sm" id="closeModalBtn">✕ Close</button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="modalBodyContent">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

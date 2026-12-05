@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Dental Appointment — Dr. Jaha</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    body {
+      background: linear-gradient(160deg, #ecfdf5 0%, #eff6ff 55%, #f8fafc 100%);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+    .booking-container {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .booking-hero {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+    }
+    .booking-hero h1 {
+      margin: 4px 0 2px;
+      font-size: 1.4rem;
+    }
+    .booking-hero p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .slot-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 650;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .slot-btn:hover:not(:disabled) {
+      border-color: var(--teal);
+      background: #f0fdfa;
+    }
+    .slot-btn.selected {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    .slot-btn:disabled {
+      background: #f1f5f9;
+      color: #94a3b8;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+    .success-card {
+      text-align: center;
+      padding: 28px 24px;
+    }
+    .success-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 560px) {
+      .slot-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="booking-container">
+    <header class="booking-hero">
+      <div>
+        <span class="pill pill-teal">WhatsApp Appointment Portal</span>
+        <h1 id="clinicTitle">DentCare Pro Clinic — Dr. Jaha</h1>
+        <p id="doctorContact">Business WhatsApp: +91 9307677652</p>
+      </div>
+      <a class="btn btn-outline btn-sm" id="waChatLink" href="https://wa.me/919307677652?text=Hi" target="_blank" rel="noopener">
+        WhatsApp Clinic
+      </a>
+    </header>
+
+    <form class="card" id="patientBookingForm">
+      <div class="card-header">
+        <div>
+          <h2>Select Your Appointment Slot</h2>
+          <p class="muted">Choose your preferred date &amp; time. Dr. Jaha will verify and confirm your clinic visit slot.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="bkName">Your Full Name *</label>
+          <input type="text" id="bkName" required placeholder="e.g., Rahul Deshmukh" />
+        </div>
+
+        <div class="form-field">
+          <label for="bkPhone">WhatsApp / Mobile Number *</label>
+          <input type="tel" id="bkPhone" required placeholder="e.g., +91 98765 43210" />
+        </div>
+
+        <div class="form-field form-field-full">
+          <label for="bkAddress">Address</label>
+          <input type="text" id="bkAddress" placeholder="Area / Street / City" />
+        </div>
+
+        <div class="form-field form-field-full">
+          <label for="bkCause">Dental Problem / Visiting Cause *</label>
+          <input type="text" id="bkCause" required placeholder="Select below or describe your dental concern" />
+          <div class="cause-chips" id="bkCauseChips">
+            <button type="button" class="chip" data-cause="Toothache & Checkup">Toothache &amp; Checkup</button>
+            <button type="button" class="chip" data-cause="Root Canal Treatment">Root Canal Treatment</button>
+            <button type="button" class="chip" data-cause="Scaling & Polishing">Scaling &amp; Polishing</button>
+            <button type="button" class="chip" data-cause="Cavity Filling">Cavity Filling</button>
+            <button type="button" class="chip" data-cause="Dental Implant">Dental Implant</button>
+            <button type="button" class="chip" data-cause="Braces Consultation">Braces Consultation</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="bkDate">Preferred Date *</label>
+          <input type="date" id="bkDate" required />
+        </div>
+
+        <div class="form-field">
+          <label for="bkNotes">Additional Symptoms / Notes</label>
+          <input type="text" id="bkNotes" placeholder="Optional (e.g., sensitivity since 2 days)" />
+        </div>
+
+        <div class="form-field form-field-full">
+          <label>Select Available Time Slot *</label>
+          <div class="slot-grid" id="bkSlotGrid"></div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-full" id="submitBookingBtn">
+          Request Appointment Slot
+        </button>
+      </div>
+    </form>
+
+    <section class="card success-card" id="bookingSuccessCard" hidden>
+      <div class="success-badge">✓</div>
+      <h2>Appointment Request Sent!</h2>
+      <p class="muted" id="bookingSuccessDetails"></p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+        <a class="btn btn-primary" id="confirmViaWaBtn" href="#" target="_blank" rel="noopener">
+          Notify Dr. Jaha on WhatsApp
+        </a>
+        <button type="button" class="btn btn-secondary" id="bookAnotherBtn">Book Another Slot</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/book.js"></script>
+</body>
+</html>
