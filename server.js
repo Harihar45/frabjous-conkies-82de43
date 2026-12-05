@@ -329,7 +329,7 @@ function createServer(store = new ClinicStore()) {
 if (require.main === module) {
   const PORT = Number(process.env.PORT) || 3456;
   const server = createServer(new ClinicStore());
-  server.listen(PORT, '127.0.0.1', () => {
+  server.listen(PORT,  '0.0.0.0', () => {
     console.log(`DentCare Pro Clinic Automation running at http://127.0.0.1:${PORT}`);
   });
 }
