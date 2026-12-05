@@ -7,6 +7,16 @@
     "start": "node server.js",
     "test": "node test/api.test.js"
   },
-  "keywords": ["dental", "clinic", "patients", "appointments", "billing"],
-  "license": "MIT"
+  "keywords": [
+    "dental",
+    "clinic",
+    "patients",
+    "appointments",
+    "billing"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@netlify/database": "^2.0.4",
+    "@netlify/server": "^0.1.6"
+  }
 }
